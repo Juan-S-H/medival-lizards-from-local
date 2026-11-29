@@ -1,0 +1,135 @@
+[gd_scene load_steps=11 format=3 uid="uid://bawpxxn0fo3dr"]
+
+[ext_resource type="PackedScene" uid="uid://cs8oxvlyr042l" path="res://Scenes/crocodile.tscn" id="1_te6uo"]
+[ext_resource type="Script" uid="uid://bm1bu585x74lv" path="res://Scenes/crocodile.gd" id="2_hccls"]
+[ext_resource type="Texture2D" uid="uid://bdd70fwvyulgd" path="res://M. Lizards assets/Grass_Bottom.jpg" id="3_pss8f"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hccls"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pss8f"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hccls"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hccls"]
+albedo_texture = ExtResource("3_pss8f")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pss8f"]
+
+[sub_resource type="Sky" id="Sky_hccls"]
+sky_material = SubResource("ProceduralSkyMaterial_pss8f")
+
+[sub_resource type="Environment" id="Environment_0idg1"]
+background_mode = 2
+background_color = Color(0.66458976, 0.7758542, 1, 1)
+sky = SubResource("Sky_hccls")
+
+[node name="Game" type="Node3D"]
+
+[node name="Crocodile" parent="." instance=ExtResource("1_te6uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51263785, 4.3124948, -0.23661876)
+script = ExtResource("2_hccls")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Crocodile"]
+shape = SubResource("CylinderShape3D_hccls")
+
+[node name="Camera3D2" type="Camera3D" parent="Crocodile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass nodes" type="Node3D" parent="."]
+
+[node name="Grass" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021449566, 0, 9.9539)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass"]
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass2" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0294285, 0, 9.90968)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass2"]
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass2"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass3" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8586235, 0, -0.050174713)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.100296974, 0, 0.012861192)
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass3"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass4" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.034649, 0, -0.11336422)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass4"]
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass4"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass5" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.018879, 0, 9.888102)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass5"]
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass5"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass6" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.016214, 0, -10.346648)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.033097267, 0, 0.22197151)
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass6"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass7" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.006186, 0, -9.785577)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0129470825, 0, -0.23532009)
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass7"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="Grass8" type="StaticBody3D" parent="Grass nodes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14714003, 0, -9.864779)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass nodes/Grass8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1520614, 9.536743e-07, -0.2139492)
+material_override = SubResource("StandardMaterial3D_hccls")
+mesh = SubResource("BoxMesh_pss8f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass nodes/Grass8"]
+shape = SubResource("BoxShape3D_hccls")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0idg1")

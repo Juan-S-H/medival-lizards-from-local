@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dd8tlwxak1h8m"]
+
+[ext_resource type="Script" uid="uid://p6pos4jsyefs" path="res://Scenes/enemy.gd" id="1_hghv2"]
+[ext_resource type="PackedScene" uid="uid://4f5p3p8chp7k" path="res://M. Lizards assets/Rat_Wip.glb" id="2_1f0kj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7k104"]
+
+[node name="enemy" type="Node3D"]
+script = ExtResource("1_hghv2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.5, 0)
+shape = SubResource("BoxShape3D_7k104")
+
+[node name="Rat_Wip" parent="." instance=ExtResource("2_1f0kj")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)

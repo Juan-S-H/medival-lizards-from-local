@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://0x737cpdlnar"]
+
+[ext_resource type="Script" uid="uid://ds7u60wn2sekw" path="res://Scenes/buddyBro.gd" id="1_qtwxk"]
+[ext_resource type="PackedScene" uid="uid://bm6ke83xdokej" path="res://M. Lizards assets/pratice002.glb" id="2_af7hn"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8pjmd"]
+
+[node name="buddyBro" type="CharacterBody3D"]
+script = ExtResource("1_qtwxk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("CylinderShape3D_8pjmd")
+
+[node name="pratice002" parent="." instance=ExtResource("2_af7hn")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 1, 0)
