@@ -8,3 +8,6 @@ The files include Pngs or earlier work and stand in images for the characters an
 
 P.S. I know the title has a misspelling, I had already made the title art at some point.
 The name will stay for the duration of the project #NoRegerts
+
+<img width="1632" height="834" alt="Title" src="https://github.com/user-attachments/assets/5cb05e9a-e772-43df-87cd-f85896e3184f" />
+
